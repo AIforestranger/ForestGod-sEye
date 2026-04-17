@@ -1,0 +1,640 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@import '@blinkdotnew/ui/styles';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Professional Dark Intelligence Theme ──────────────────────────────── */
+:root {
+  --background: 222 25% 7%;
+  --foreground: 215 20% 88%;
+  --card: 220 22% 10%;
+  --card-foreground: 215 20% 85%;
+  --popover: 220 22% 11%;
+  --popover-foreground: 215 20% 85%;
+  --primary: 195 100% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 20% 14%;
+  --secondary-foreground: 215 20% 60%;
+  --muted: 220 20% 11%;
+  --muted-foreground: 215 15% 48%;
+  --accent: 195 100% 48%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 20% 16%;
+  --input: 220 20% 14%;
+  --ring: 195 100% 42%;
+  --chart-1: 195 100% 48%;
+  --chart-2: 0 84% 58%;
+  --chart-3: 38 95% 52%;
+  --chart-4: 142 65% 45%;
+  --chart-5: 260 60% 60%;
+  --sidebar: 222 28% 8%;
+  --sidebar-foreground: 215 15% 65%;
+  --sidebar-primary: 195 100% 42%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 20% 13%;
+  --sidebar-accent-foreground: 215 15% 65%;
+  --sidebar-border: 220 20% 13%;
+  --sidebar-ring: 195 100% 42%;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.625rem;
+  --shadow-sm: 0 1px 3px hsl(0 0% 0% / 0.3), 0 1px 2px hsl(0 0% 0% / 0.2);
+  --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.35), 0 2px 4px hsl(0 0% 0% / 0.25);
+  --shadow-lg: 0 8px 24px hsl(0 0% 0% / 0.45), 0 4px 8px hsl(0 0% 0% / 0.3);
+  --tracking-normal: -0.01em;
+  --spacing: 0.25rem;
+}
+
+:root.dark,
+.theme-linear.dark,
+.theme-glass.dark,
+.theme-midnight.dark,
+.theme-minimal.dark {
+  --background: 222 25% 7%;
+  --foreground: 215 20% 88%;
+  --card: 220 22% 10%;
+  --card-foreground: 215 20% 85%;
+  --popover: 220 22% 11%;
+  --popover-foreground: 215 20% 85%;
+  --primary: 195 100% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 20% 14%;
+  --secondary-foreground: 215 20% 60%;
+  --muted: 220 20% 11%;
+  --muted-foreground: 215 15% 48%;
+  --accent: 195 100% 48%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 58%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 20% 16%;
+  --input: 220 20% 14%;
+  --ring: 195 100% 42%;
+  --chart-1: 195 100% 48%;
+  --chart-2: 0 84% 58%;
+  --chart-3: 38 95% 52%;
+  --chart-4: 142 65% 45%;
+  --chart-5: 260 60% 60%;
+  --sidebar: 222 28% 8%;
+  --sidebar-foreground: 215 15% 65%;
+  --sidebar-primary: 195 100% 42%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 220 20% 13%;
+  --sidebar-accent-foreground: 215 15% 65%;
+  --sidebar-border: 220 20% 13%;
+  --sidebar-ring: 195 100% 42%;
+}
+
+/* ── Color tokens ──────────────────────────────────────────────────────── */
+:root {
+  --clr-bg: #0D1119;
+  --clr-surface: #111827;
+  --clr-surface-2: #161D2E;
+  --clr-border: #1E2A3A;
+  --clr-border-subtle: #192030;
+  --clr-cyan: #00D4FF;
+  --clr-cyan-dim: #00A8CC;
+  --clr-cyan-muted: rgba(0, 212, 255, 0.08);
+  --clr-red: #F43F5E;
+  --clr-red-dim: #E11D48;
+  --clr-amber: #F59E0B;
+  --clr-green: #10B981;
+  --clr-violet: #8B5CF6;
+  --clr-text: #E2E8F0;
+  --clr-text-muted: #64748B;
+  --clr-text-subtle: #475569;
+}
+
+/* ── Stat Cards ────────────────────────────────────────────────────────── */
+.stat-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+}
+
+.stat-card:hover {
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 212, 255, 0.08);
+}
+
+.stat-card-critical {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), var(--clr-surface));
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+.stat-card-critical::before {
+  background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.3), transparent);
+}
+
+/* ── Chart containers ──────────────────────────────────────────────────── */
+.chart-container {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clr-text);
+  letter-spacing: -0.01em;
+}
+
+.chart-subtitle {
+  font-size: 11px;
+  color: var(--clr-text-muted);
+  margin-top: 2px;
+}
+
+/* ── Status dots ───────────────────────────────────────────────────────── */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.online {
+  background: var(--clr-green);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  animation: pulse-green 2.5s ease-in-out infinite;
+}
+
+.status-dot.offline {
+  background: var(--clr-text-subtle);
+}
+
+.status-dot.night {
+  background: var(--clr-violet);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+.status-dot.alert {
+  background: var(--clr-red);
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2);
+  animation: pulse-red 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); }
+  50% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1), 0 0 8px rgba(16, 185, 129, 0.3); }
+}
+
+.leaflet-container {
+  z-index: 1;
+}
+
+.leaflet-container.selection-active {
+  cursor: crosshair !important;
+  z-index: 9999;
+}
+
+/* Hide Blink builder branding badge (Made with Blink) */
+[class*="blink"], [class*="Blink"], [id*="blink"], [id*="Blink"],
+[data-testid*="blink"], [aria-label*="Blink"],
+.made-with-blink, .blink-branding, .brand-badge, .branding-credit {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2); }
+  50% { box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.1), 0 0 10px rgba(244, 63, 94, 0.35); }
+}
+
+/* ── Critical alert cards ──────────────────────────────────────────────── */
+.critical-alert-card {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.07), var(--clr-surface));
+  border: 1px solid rgba(244, 63, 94, 0.22);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.critical-alert-card:hover {
+  border-color: rgba(244, 63, 94, 0.4);
+  box-shadow: 0 0 24px rgba(244, 63, 94, 0.12);
+}
+
+/* ── Severity badges ───────────────────────────────────────────────────── */
+.alert-severity-critical {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: #FB7185;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.alert-severity-high {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: #FCD34D;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.alert-severity-medium {
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.22);
+  color: #67E8F9;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.alert-severity-low {
+  background: rgba(100, 116, 139, 0.12);
+  border: 1px solid rgba(100, 116, 139, 0.22);
+  color: #94A3B8;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Day/Night badges ──────────────────────────────────────────────────── */
+.badge-day {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  color: #FCD34D;
+  padding: 2px 7px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.badge-night {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  color: #A78BFA;
+  padding: 2px 7px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ── Species tags ──────────────────────────────────────────────────────── */
+.species-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.species-human {
+  background: rgba(244, 63, 94, 0.1);
+  color: #FB7185;
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.species-animal {
+  background: rgba(245, 158, 11, 0.1);
+  color: #FCD34D;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.species-bird {
+  background: rgba(0, 212, 255, 0.08);
+  color: #67E8F9;
+  border: 1px solid rgba(0, 212, 255, 0.18);
+}
+
+.species-reptile {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.species-unknown {
+  background: rgba(139, 92, 246, 0.1);
+  color: #A78BFA;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+/* ── Sidebar active item ───────────────────────────────────────────────── */
+.sidebar-item-active {
+  background: rgba(0, 212, 255, 0.08);
+  color: var(--clr-cyan);
+}
+
+/* ── Camera feed ───────────────────────────────────────────────────────── */
+.camera-grid-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.camera-grid-card:hover {
+  border-color: rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.forest-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(30, 42, 58, 0.7) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+.forest-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.forest-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.forest-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 3px;
+}
+
+.forest-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.3);
+}
+
+/* ── Confidence bar ────────────────────────────────────────────────────── */
+.confidence-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(30, 42, 58, 0.8);
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--clr-cyan-dim), var(--clr-cyan));
+  transition: width 0.5s ease;
+}
+
+/* ── Page fade in ──────────────────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Data table ────────────────────────────────────────────────────────── */
+.data-table-row {
+  border-bottom: 1px solid var(--clr-border-subtle);
+  transition: background 0.15s;
+}
+
+.data-table-row:hover {
+  background: rgba(0, 212, 255, 0.03);
+}
+
+/* ── Glow helpers ──────────────────────────────────────────────────────── */
+.glow-cyan { box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+.glow-red { box-shadow: 0 0 20px rgba(244, 63, 94, 0.2); }
+
+/* ── Divider ───────────────────────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-border), transparent);
+}
+
+/* ── Input ─────────────────────────────────────────────────────────────── */
+.pro-input {
+  background: var(--clr-surface-2);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  color: var(--clr-text);
+  font-size: 13px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.pro-input::placeholder {
+  color: var(--clr-text-subtle);
+}
+
+.pro-input:focus {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+}
+
+/* ── Button variants ───────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--clr-cyan-dim);
+  color: #000;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: -0.01em;
+}
+
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--clr-text-muted);
+  border: 1px solid var(--clr-border);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 212, 255, 0.05);
+  border-color: rgba(0, 212, 255, 0.2);
+  color: var(--clr-cyan);
+}
+
+.btn-danger {
+  background: rgba(244, 63, 94, 0.1);
+  color: #FB7185;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-danger:hover {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: rgba(244, 63, 94, 0.4);
+}
+
+/* ── Tag pill ──────────────────────────────────────────────────────────── */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(100, 116, 139, 0.1);
+  border: 1px solid rgba(100, 116, 139, 0.18);
+  color: #94A3B8;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.tag-pill:hover, .tag-pill.active {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.25);
+  color: var(--clr-cyan);
+}
+
+/* ── Section headings ──────────────────────────────────────────────────── */
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: var(--clr-text-muted);
+  margin-top: 3px;
+}
+
+/* ── Metric value ──────────────────────────────────────────────────────── */
+.metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--clr-text);
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Mono text ─────────────────────────────────────────────────────────── */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+/* ── Sidebar nav section ───────────────────────────────────────────────── */
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-text-subtle);
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+
+/* ── Separator ─────────────────────────────────────────────────────────── */
+hr.pro-divider {
+  border: none;
+  border-top: 1px solid var(--clr-border);
+  margin: 0;
+}
+
+/* ── Real-time alert toast progress bar ─────────────────────────────────── */
+@keyframes toastProgress {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* ── New alert highlight pulse ───────────────────────────────────────────── */
+@keyframes alertHighlight {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
+  50%  { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.12); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+.alert-pulse {
+  animation: alertHighlight 1.5s ease-out;
+}
+
+/* ── KPI card flash on new critical ─────────────────────────────────────── */
+@keyframes kpiFlash {
+  0%   { background-color: rgba(244, 63, 94, 0.18); }
+  60%  { background-color: rgba(244, 63, 94, 0.06); }
+  100% { background-color: transparent; }
+}
+.kpi-flash {
+  animation: kpiFlash 1.2s ease-out;
+}
+
+/* ── Blink dot for new detections ─────────────────────────────────────────  */
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.blink-dot {
+  animation: blinkDot 0.9s ease-in-out infinite;
+}
